@@ -1,0 +1,5 @@
+
+# SQLite local
+*.db
+*.db-shm
+*.db-wal
