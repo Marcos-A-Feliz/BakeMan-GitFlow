@@ -147,15 +147,15 @@ namespace BakeryControlSystem.Data.DB
 
             modelBuilder.Entity<Product>()
                 .Property(p => p.CreationDate)
-                .HasDefaultValueSql("GETDATE()");
+                .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
             modelBuilder.Entity<Sale>()
                 .Property(s => s.SaleDate)
-                .HasDefaultValueSql("GETDATE()");
+                .HasDefaultValueSql("CURRENT_TIMESTAMP");
 
             modelBuilder.Entity<DailyProduction>()
                 .Property(dp => dp.ProductionDate)
-                .HasDefaultValueSql("GETDATE()");
+                .HasDefaultValueSql("CURRENT_TIMESTAMP");
         }
     }
 }

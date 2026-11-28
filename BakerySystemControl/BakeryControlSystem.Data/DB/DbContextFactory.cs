@@ -10,9 +10,8 @@ namespace BakeryControlSystem.Data.DB
             var optionsBuilder = new DbContextOptionsBuilder<BakeryDbContext>();
 
             // Cadena de conexión DIRECTA (sin appsettings.json para diseño)
-            var connectionString = "Server=(localdb)\\mssqllocaldb;Database=BakeryControlDB;Trusted_Connection=True;MultipleActiveResultSets=true";
-
-            optionsBuilder.UseSqlServer(connectionString);
+            var connectionString = "Data Source=bakeman.db"; optionsBuilder.UseSqlite(connectionString);
+            optionsBuilder.UseSqlite(connectionString);
 
             return new BakeryDbContext(optionsBuilder.Options);
         }
