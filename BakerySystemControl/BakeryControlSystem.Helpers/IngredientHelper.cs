@@ -3,7 +3,7 @@ using BakeryControlSystem.Domain;
 
 namespace BakeryControlSystem.Helpers
 {
-    public static class IngredientHelper
+    public static partial class IngredientHelper
     {
         public static void Ingredients(IUnitOfWork unitOfWork)
         {
@@ -19,6 +19,7 @@ namespace BakeryControlSystem.Helpers
                     Console.WriteLine("2- Create Ingredient");
                     Console.WriteLine("3- Delete Ingredient");
                     Console.WriteLine("4- Check Low Stock");
+                    Console.WriteLine("5- Update Ingredient");
                     Console.WriteLine("0- Back");
                     Console.Write("\nOption: ");
 
@@ -37,6 +38,9 @@ namespace BakeryControlSystem.Helpers
                             break;
                         case "4":
                             CheckLowStock(unitOfWork);
+                            break;
+                        case "5":
+                            Update(unitOfWork);
                             break;
                         case "0":
                             back = true;
