@@ -1,7 +1,6 @@
 ﻿using BakeryControlSystem.Data.DB;
 using BakeryControlSystem.Data.RepositoriesInterfaces;
 using BakeryControlSystem.Domain;
-using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 
