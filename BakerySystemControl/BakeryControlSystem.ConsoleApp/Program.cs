@@ -23,6 +23,7 @@ namespace BakeryControlSystem.ConsoleApp
                 using (var scope = _serviceProvider.CreateScope())
                 {
                     var dbContext = scope.ServiceProvider.GetRequiredService<BakeryDbContext>();
+                    dbContext.Database.Migrate();
 
                     Console.WriteLine("Checking database connection...");
                     if (dbContext.Database.CanConnect())
@@ -50,11 +51,10 @@ namespace BakeryControlSystem.ConsoleApp
         {
             var services = new ServiceCollection();
 
-            var connectionString = "Server=(localdb)\\mssqllocaldb;Database=BakeryControlDB;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True";
+            var connectionString = "Data Source=bakeman.db";
 
             services.AddDbContext<BakeryDbContext>(options =>
-                options.UseSqlServer(connectionString,
-                    sqlOptions => sqlOptions.EnableRetryOnFailure()));
+                options.UseSqlite(connectionString));
 
             services.AddScoped<IUnitOfWork, UnitOfWork>();
 
