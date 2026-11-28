@@ -24,6 +24,7 @@ namespace BakeryControlSystem.ConsoleApp
                 {
                     var dbContext = scope.ServiceProvider.GetRequiredService<BakeryDbContext>();
                     dbContext.Database.Migrate();
+                    DataSeeder.Seed(dbContext);
 
                     Console.WriteLine("Checking database connection...");
                     if (dbContext.Database.CanConnect())
