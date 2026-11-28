@@ -160,7 +160,8 @@ namespace BakeryControlSystem.Data.Repositories
             {
                 return _context.Ingredients
                     .Where(i => i.CurrentStock <= i.MinimumStock)
-                    .OrderBy(i => i.CurrentStock / i.MinimumStock)
+                    .AsEnumerable()
+                    .OrderBy(i => i.MinimumStock == 0 ? 0 : i.CurrentStock / i.MinimumStock)
                     .ToList();
             }
             catch (Exception ex)
